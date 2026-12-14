@@ -174,7 +174,7 @@ class Tempfile < DelegateClass(File)
   # - Class is \Tempfile (not \File, as in Tempfile.create).
   # - Directory is the system temporary directory (system-dependent).
   # - Generated filename is unique in that directory.
-  # - Permissions are <tt>0600</tt>;
+  # - Requested permissions are <tt>0600</tt>;
   #   see {File Permissions}[https://docs.ruby-lang.org/en/master/File.html#label-File+Permissions].
   # - Mode is <tt>'w+'</tt> (read/write mode, positioned at the end).
   #
@@ -206,13 +206,15 @@ class Tempfile < DelegateClass(File)
   #
   #   Tempfile.new('foo', '.') # => #<Tempfile:./foo20220505-17839-xfstr8>
   #
-  # Keyword arguments +mode+ and +options+ are passed directly to method
-  # {File.open}[https://docs.ruby-lang.org/en/master/File.html#method-c-open]:
+  # The integer +mode+ specifies additional
+  # {open flags}[https://docs.ruby-lang.org/en/master/File/Constants.html],
+  # such as <tt>File::BINARY</tt>.
+  # These flags are combined with <tt>File::RDWR | File::CREAT | File::EXCL</tt>.
   #
-  # - The value given with +mode+ must be an integer,
-  #   and may be expressed as the logical OR of constants defined in
-  #   {File::Constants}[https://docs.ruby-lang.org/en/master/File/Constants.html].
-  # - For +options+, see {Open Options}[https://docs.ruby-lang.org/en/master/IO.html#class-IO-label-Open+Options].
+  # Neither +mode+ nor a +perm+ option changes the requested permissions of <tt>0600</tt>.
+  # The process umask may further restrict these permissions.
+  #
+  # For other +options+, see {Open Options}[https://docs.ruby-lang.org/en/master/IO.html#class-IO-label-Open+Options].
   #
   # Related: Tempfile.create.
   #
@@ -460,7 +462,7 @@ end
 # - Class is {File}[https://docs.ruby-lang.org/en/master/File.html] (not \Tempfile).
 # - Directory is the system temporary directory (system-dependent).
 # - Generated filename is unique in that directory.
-# - Permissions are <tt>0600</tt>;
+# - Requested permissions are <tt>0600</tt>;
 #   see {File Permissions}[https://docs.ruby-lang.org/en/master/File.html#label-File+Permissions].
 # - Mode is <tt>'w+'</tt> (read/write mode, positioned at the end).
 #
@@ -518,13 +520,15 @@ end
 #
 #   Tempfile.create('foo', '.') # => #<File:./foo20220505-9795-1emu6g8>
 #
-# Keyword arguments +mode+ and +options+ are passed directly to the method
-# {File.open}[https://docs.ruby-lang.org/en/master/File.html#method-c-open]:
+# The integer +mode+ specifies additional
+# {open flags}[https://docs.ruby-lang.org/en/master/File/Constants.html],
+# such as <tt>File::BINARY</tt>. For named files,
+# these flags are combined with <tt>File::RDWR | File::CREAT | File::EXCL</tt>.
 #
-# - The value given for +mode+ must be an integer
-#   and may be expressed as the logical OR of constants defined in
-#   {File::Constants}[https://docs.ruby-lang.org/en/master/File/Constants.html].
-# - For +options+, see {Open Options}[https://docs.ruby-lang.org/en/master/IO.html#class-IO-label-Open+Options].
+# Neither +mode+ nor a +perm+ option changes the requested permissions of <tt>0600</tt>.
+# The process umask may further restrict these permissions.
+#
+# For other +options+, see {Open Options}[https://docs.ruby-lang.org/en/master/IO.html#class-IO-label-Open+Options].
 #
 # The keyword argument +anonymous+ specifies when the file is removed.
 #
